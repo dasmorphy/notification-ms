@@ -58,7 +58,7 @@ class SendNotificationUseCase:
             notification = Notification(
                 id_notification=str(uuid.uuid4()),
                 user_id=user_id,
-                fcm_token=token_row.fcm_token,
+                # fcm_token=token_row.fcm_token,
                 title=title,
                 body=body,
                 img_url=img_url,
