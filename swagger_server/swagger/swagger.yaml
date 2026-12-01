@@ -22,7 +22,7 @@ paths:
             example: "fcea920f7412b5da7be0cf42b8c93759"
         - name: project_id
           in: query
-          required: true
+          required: false
           schema:
             type: integer
             example: 1
