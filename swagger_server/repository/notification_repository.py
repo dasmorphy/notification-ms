@@ -20,7 +20,7 @@ class NotificationRepository:
 
     def get_project(self, channel: str) -> FirebaseProjects | None:
         with self.db.session_factory() as session:
-            if channel == 'ZENTINEL':
+            if channel == 'ZENTINEL' or channel == 'TLSG_WEB':
                 return (
                     session.query(FirebaseProjects)
                     .filter(
