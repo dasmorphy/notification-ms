@@ -14,10 +14,9 @@ class NotificationUseCase:
 
 
     def get_notifications(self, args, internal, external):
-        id_user = args.get('id_user')
-
         filters = {
-            "id_user": id_user
+            "id_user": args.get('id_user'),
+            "project_id": args.get('project_id')
         }
 
         return self.notification_repository.get_notifications(filters, internal, external)

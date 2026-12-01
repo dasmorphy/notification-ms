@@ -154,3 +154,15 @@ ALTER TABLE IF EXISTS public.fcm_token_users
     ON DELETE NO ACTION;
 CREATE INDEX IF NOT EXISTS fki_fcm_token_session_id
     ON public.fcm_token_users(session_id);
+
+---------------------------------------------------------------------------------------------------------
+
+ALTER TABLE IF EXISTS public.notifications
+    ADD COLUMN project_id integer;
+ALTER TABLE IF EXISTS public.notifications
+    ADD CONSTRAINT notification_project_id_fkey FOREIGN KEY (project_id)
+    REFERENCES public.firebase_projects (id_project) MATCH SIMPLE
+    ON UPDATE NO ACTION
+    ON DELETE NO ACTION;
+CREATE INDEX IF NOT EXISTS fki_notification_project_id_fkey
+    ON public.notifications(project_id);

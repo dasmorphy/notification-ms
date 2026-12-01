@@ -76,12 +76,18 @@ class NotificationRepository:
     def get_notifications(self, filters, internal, external):
         with self.db.session_factory() as session:
             try:
-                result = session.execute(
-                    select(Notification).where(
-                        Notification.user_id == filters["id_user"],
-                        Notification.is_deleted.is_(False)
+                query = select(Notification).where(
+                    Notification.user_id == filters["id_user"],
+                    Notification.is_deleted.is_(False)
+                )
+
+                if filters.get("project_id") is not None:
+                    query = query.where(
+                        Notification.project_id == filters["project_id"]
                     )
-                    .order_by(Notification.created_at.desc())
+
+                result = session.execute(
+                    query.order_by(Notification.created_at.desc())
                 )
 
                 notifications = [

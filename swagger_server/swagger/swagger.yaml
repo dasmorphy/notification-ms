@@ -20,6 +20,12 @@ paths:
           schema:
             type: string
             example: "fcea920f7412b5da7be0cf42b8c93759"
+        - name: project_id
+          in: query
+          required: true
+          schema:
+            type: integer
+            example: 1
         - name: externalTransactionId
           in: header
           required: true

@@ -30,6 +30,11 @@ class Notification(Base):
         nullable=False
     )
 
+    project_id = Column(
+        Integer,
+        ForeignKey('public.firebase_projects.id_project', onupdate='NO ACTION', ondelete='NO ACTION'),
+    )
+
     fcm_message_id = Column(Text)
     fcm_token = Column(Text)
     title = Column(Text, nullable=False)
