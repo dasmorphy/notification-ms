@@ -77,6 +77,17 @@ class NotificationConsumer:
             routing_key="zentinel.save.fcm_token"
         )
 
+        channel.queue_declare(
+            queue="notification.work.queue",
+            durable=True
+        )
+
+        channel.queue_bind(
+            exchange=self.EXCHANGE,
+            queue="notification.work.queue",
+            routing_key="work.callbacks.notification"
+        )
+
 
         channel.basic_qos(
             prefetch_count=1
@@ -100,10 +111,17 @@ class NotificationConsumer:
             auto_ack=False
         )
 
+        channel.basic_consume(
+            queue="notification.work.queue",
+            on_message_callback=self.process_message,
+            auto_ack=False
+        )
+
         print("Notification consumer esperando mensajes...")
 
         channel.start_consuming()
 
+    # Funcion general para enviar notificaciones FCM
     def process_message(self, channel, method, properties, body):
         try:
             payload = json.loads(body)

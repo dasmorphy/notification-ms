@@ -17,6 +17,10 @@ class NotificationTemplate:
             "title": "Solicitud de aprobación",
             "body": "$username ha solicitado la aprobación del proyecto $project_name",
         },
+        "NEW_TASK_ASSIGNED": {
+            "title": "Nueva tarea asignada",
+            "body": "$username te ha asignado una nueva tarea",
+        },
         # agrega aquí nuevos tipos según los necesites
     }
 
