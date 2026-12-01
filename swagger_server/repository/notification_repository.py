@@ -29,6 +29,15 @@ class NotificationRepository:
                     )
                     .first()
                 )
+            elif channel == 'TLSG_WEB':
+                return (
+                    session.query(FirebaseProjects)
+                    .filter(
+                        FirebaseProjects.name == "vsion",
+                        FirebaseProjects.is_active.is_(True)
+                    )
+                    .first()
+                )
 
             return None
     
