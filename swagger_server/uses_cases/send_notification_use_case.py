@@ -47,14 +47,6 @@ class SendNotificationUseCase:
                 project_id=id_project.id_project
             )
 
-            if not tokens:
-                logger.warning(
-                    f"No se encontraron tokens activos para el usuario {user_id} en el proyecto {id_project.id_project}",
-                    internal=None,
-                    external=None
-                )
-                continue
-
             notification = Notification(
                 id_notification=str(uuid.uuid4()),
                 user_id=user_id,
@@ -69,6 +61,17 @@ class SendNotificationUseCase:
             )
 
             self.notification_repository.save_notification(notification)
+
+            if not tokens:
+                logger.warning(
+                    f"No se encontraron tokens activos para el usuario {user_id} en el proyecto {id_project.id_project}",
+                    internal=None,
+                    external=None
+                )
+                notification.status = "no_token"
+                notification.error = "Usuario sin tokens FCM activos"
+                self.notification_repository.update_notification(notification)
+                continue
 
             success_count = 0
             errors = []
@@ -104,13 +107,13 @@ class SendNotificationUseCase:
                             token_row.id_fcm_token
                         )
 
-                if success_count > 0:
-                    notification.status = "sent"
-                else:
-                    notification.status = "failed"
-                    notification.error = "; ".join(errors)
+            if success_count > 0:
+                notification.status = "sent"
+            else:
+                notification.status = "failed"
+                notification.error = "; ".join(errors)
 
-                self.notification_repository.update_notification(notification)
+            self.notification_repository.update_notification(notification)
 
 
     def _resolve_title_and_body(self, payload: dict, notification_type: str) -> tuple[str, str]:

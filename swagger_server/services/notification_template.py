@@ -21,6 +21,14 @@ class NotificationTemplate:
             "title": "Nueva tarea asignada",
             "body": "$username te ha asignado una nueva tarea",
         },
+        "RETURNED_TO_TECHNICAL": {
+            "title": "Caso devuelto al área técnica",
+            "body": "$username ha devuelto el caso $inspection_code al área técnica",
+        },
+        "RETURNED_TECHNICAL_APPROVED": {
+            "title": "Caso aprobado desde el área técnica",
+            "body": "$username ha aprobado el caso $inspection_code",
+        },
         # agrega aquí nuevos tipos según los necesites
     }
 
